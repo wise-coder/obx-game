@@ -483,7 +483,7 @@ export const LATER_MISSIONS = [
       await g.talk([{ who: 'Nia', text: "Dane's driving, Sterling's aboard. They have the faster boat, so we take the tighter line!" }]);
       g.objective('Beat the Voss boat to the Hollow Key pier!');
       const path = [add(D.end, D.dir, 45), P.hollowApproach].map((p) => deep(g, p));
-      await g.race(path, P.hollowPier.end, 18, { speed: 16.5, driver: 'dane' });
+      await g.race(path, P.hollowPier.end, 18, { speed: 14.5, driver: 'dane' });
       await g.talk([{ who: 'Mara Calder', text: 'We beat them! But not by much. Get to the cave!' }]);
     },
   },

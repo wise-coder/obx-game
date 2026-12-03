@@ -184,15 +184,17 @@ export class Boat {
   // follow a list of waypoints at a cruising speed (used for tailing and racing)
   followPath(dt, path, speed, t) {
     if (this.pathIndex == null) this.pathIndex = 0;
-    const wp = path[Math.min(this.pathIndex, path.length - 1)];
-    if (Math.hypot(wp.x - this.pos.x, wp.z - this.pos.z) < 16 && this.pathIndex < path.length - 1) this.pathIndex++;
+    // advance past waypoints we've reached, then steer at the current one
+    while (this.pathIndex < path.length - 1 && Math.hypot(path[this.pathIndex].x - this.pos.x, path[this.pathIndex].z - this.pos.z) < 16) this.pathIndex++;
+    const wp = path[this.pathIndex];
     const want = Math.atan2(-(wp.z - this.pos.z), wp.x - this.pos.x);
     let diff = Math.atan2(Math.sin(want - this.heading), Math.cos(want - this.heading));
     const ahead = (a, d) => this.world.groundAt(this.pos.x + Math.cos(a) * d, this.pos.z - Math.sin(a) * d);
     if (ahead(this.heading, 18) > -1.5) diff = ahead(this.heading + 0.6, 18) < ahead(this.heading - 0.6, 18) ? 1 : -1;
     const throttle = this.speed < speed ? 1 : 0;
     this.update(dt, { throttle, steer: THREE.MathUtils.clamp(diff * 2, -1, 1) }, t);
-    return this.pathIndex >= path.length - 1 && Math.hypot(wp.x - this.pos.x, wp.z - this.pos.z) < 18;
+    // arrived only when the FINAL waypoint is reached
+    return this.pathIndex === path.length - 1 && Math.hypot(wp.x - this.pos.x, wp.z - this.pos.z) < 18;
   }
 
   // simple pursuit AI with shallow-water avoidance
