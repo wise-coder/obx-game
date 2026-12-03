@@ -39,6 +39,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1820; col
 #chapter-card .cc-title { font-family: var(--display); font-size: clamp(60px, 11vw, 140px); line-height: 0.95; letter-spacing: 4px; }
 #chapter-card .cc-sub { font-size: 17px; opacity: 0.85; margin-top: 6px; }
 @keyframes chapterfade { 0% { opacity: 0; } 12%, 82% { opacity: 1; } 100% { opacity: 0; } }
+#load-status { margin-top: 22px; max-width: 360px; }
+#load-text { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.load-bar { height: 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+#load-fill { height: 100%; width: 0; background: var(--amber); transition: width 0.2s; }
+.btn:disabled, .chapter-btn:disabled { opacity: 0.4; cursor: wait; pointer-events: none; }
 .chapters-head { font-family: var(--display); letter-spacing: 3px; color: var(--muted); margin: -8px 0 8px; }
 #chapter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 22px; max-width: 520px; }
 .chapter-btn { pointer-events: auto; display: flex; gap: 10px; align-items: center; text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--ink); cursor: pointer; font-family: var(--body); font-size: 13px; font-weight: 600; }

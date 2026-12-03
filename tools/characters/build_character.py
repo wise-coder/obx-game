@@ -158,7 +158,7 @@ def tint_materials(spec):
                                 base.default_value = (*rule["color"], 1.0)
 
 
-def shrink_textures(max_size=1024):
+def shrink_textures(max_size=512):
     """Keep the web download small: cap every texture at max_size px."""
     for img in bpy.data.images:
         w, h = img.size
@@ -179,7 +179,7 @@ def export(rig, path):
         filepath=path, export_format="GLB", use_selection=True,
         export_apply=True, export_skins=True, export_animations=True,
         export_animation_mode="ACTIONS", export_force_sampling=True, export_yup=True,
-        export_image_format="JPEG", export_jpeg_quality=82,
+        export_image_format="JPEG", export_jpeg_quality=72,
         export_morph=False,
     )
     log("exported", path, os.path.getsize(path) // 1024, "KB")

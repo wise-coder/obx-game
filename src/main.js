@@ -128,8 +128,9 @@ class Game {
     $('btn-replay').onclick = () => { try { localStorage.removeItem(SAVE_KEY); } catch {} location.reload(); };
     this.ui.chapterList(CHAPTERS, (ch) => this.start(this.firstMissionOf(ch), true, null, ch));
 
-    // swap in the real 3D characters
-    loadCast().then((cast) => {
+    // swap in the real 3D characters; the play buttons unlock once they're ready
+    this.ui.setLoading(0);
+    loadCast('./models', (f) => this.ui.setLoading(f)).then((cast) => {
       const who = { wes: this.player.char, ...this.npcs };
       for (const [name, model] of Object.entries(cast)) {
         if (who[name]) attachModel(who[name], new ModelRig(who[name], model, name));
@@ -138,7 +139,8 @@ class Game {
         for (const c of [...this.guardChars, this.npcs.boatman]) attachModel(c, new ModelRig(c, cloneModel(cast.guard), 'guard'));
       }
       window.__cast = Object.keys(cast);
-    }).catch((e) => console.warn('character models not loaded', e));
+      this.ui.setLoading(null);
+    }).catch((e) => { console.warn('character models not loaded', e); this.ui.setLoading(null); });
 
     this.ui.loaded();
     this.ui.title(this.loadSave());

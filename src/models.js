@@ -21,14 +21,35 @@ export function cloneModel(model) {
   return { ...model, scene: SkeletonUtils.clone(model.scene) };
 }
 
-async function fetchModel(base) {
+// Download with progress (onFrac gets 0..1 as bytes arrive).
+async function readWithProgress(res, onFrac) {
+  const total = Number(res.headers.get('content-length')) || 0;
+  if (!res.body || !total) { const b = await res.arrayBuffer(); onFrac(1); return b; }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    got += value.length;
+    onFrac(Math.min(1, got / total));
+  }
+  const out = new Uint8Array(got);
+  let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  onFrac(1);
+  return out.buffer;
+}
+
+async function fetchModel(base, onFrac = () => {}) {
   for (const ext of ['glb', 'gltf', 'fbx']) {
     const url = `${base}.${ext}`;
     let res;
     try { res = await fetch(url); } catch { continue; }
     const type = res.headers.get('content-type') || '';
     if (!res.ok || type.includes('text/html')) continue; // dev server answers missing files with index.html
-    const buf = await res.arrayBuffer();
+    const buf = await readWithProgress(res, onFrac);
     const path = url.slice(0, url.lastIndexOf('/') + 1);
     try {
       if (ext === 'fbx') {
@@ -69,15 +90,16 @@ function retarget(clip, boneNames) {
   return new THREE.AnimationClip(clip.name, clip.duration, tracks);
 }
 
-export async function loadCast(base = './models') {
+// onProgress(fraction 0..1) reports the overall download progress of all characters.
+export async function loadCast(base = './models', onProgress = () => {}) {
   const shared = {};
-  await Promise.all(ROLES.map(async (r) => {
-    const m = await fetchModel(`${base}/anims/${r}`);
-    if (m && m.animations.length) shared[r] = m.animations.find((c) => c.name.toLowerCase().includes(r)) || m.animations[0];
-  }));
+  const frac = Object.fromEntries(CAST.map((n) => [n, 0]));
+  const report = () => onProgress(Object.values(frac).reduce((a, b) => a + b, 0) / CAST.length);
   const cast = {};
   await Promise.all(CAST.map(async (name) => {
-    const m = await fetchModel(`${base}/${name}`);
+    const m = await fetchModel(`${base}/${name}`, (f) => { frac[name] = f; report(); });
+    frac[name] = 1;
+    report();
     if (m) cast[name] = { ...m, shared };
   }));
   return cast;

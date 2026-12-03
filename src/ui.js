@@ -45,6 +45,18 @@ export class UI {
     if (save) c.textContent = `Continue · Chapter ${save.chapter}: ${save.title}`;
   }
 
+  // title-screen progress while the 3D characters download; null = done (buttons unlock)
+  setLoading(frac) {
+    const box = $('load-status');
+    const loading = frac != null;
+    box.classList.toggle('hidden', !loading);
+    if (loading) {
+      $('load-fill').style.width = `${Math.round(frac * 100)}%`;
+      $('load-text').textContent = `Loading the characters… ${Math.round(frac * 100)}%`;
+    }
+    document.querySelectorAll('#title .btn, #title .chapter-btn').forEach((b) => { b.disabled = loading; });
+  }
+
   chapterList(chapters, onPick) {
     const box = $('chapter-list');
     box.innerHTML = '';
