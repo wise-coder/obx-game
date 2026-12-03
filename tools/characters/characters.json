@@ -1,0 +1,190 @@
+{
+  "wes": {
+    "gender": 1.0,
+    "age": 0.4,
+    "muscle": 0.62,
+    "weight": 0.45,
+    "height": 0.62,
+    "proportions": 0.75,
+    "race": {
+      "asian": 0.05,
+      "caucasian": 0.85,
+      "african": 0.1
+    },
+    "skin": "young_caucasian_male.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow001.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short02.mhclo",
+    "clothes": [
+      "male_casualsuit06.mhclo",
+      "shoes05.mhclo"
+    ]
+  },
+  "nia": {
+    "gender": 0.0,
+    "age": 0.4,
+    "muscle": 0.6,
+    "weight": 0.42,
+    "height": 0.48,
+    "proportions": 0.75,
+    "cupsize": 0.45,
+    "race": {
+      "asian": 0.0,
+      "caucasian": 0.1,
+      "african": 0.9
+    },
+    "skin": "young_african_female.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow010.mhclo",
+    "eyelashes": "eyelashes02.mhclo",
+    "hair": "afro01.mhclo",
+    "clothes": [
+      "female_casualsuit02.mhclo",
+      "shoes06.mhclo"
+    ]
+  },
+  "theo": {
+    "gender": 1.0,
+    "age": 0.42,
+    "muscle": 0.45,
+    "weight": 0.38,
+    "height": 0.78,
+    "proportions": 0.75,
+    "race": {
+      "asian": 0.0,
+      "caucasian": 0.15,
+      "african": 0.85
+    },
+    "skin": "young_african_male.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow002.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short01.mhclo",
+    "clothes": [
+      "male_casualsuit03.mhclo",
+      "shoes01.mhclo"
+    ]
+  },
+  "dane": {
+    "gender": 1.0,
+    "age": 0.45,
+    "muscle": 0.68,
+    "weight": 0.5,
+    "height": 0.82,
+    "proportions": 0.8,
+    "race": {
+      "asian": 0.0,
+      "caucasian": 1.0,
+      "african": 0.0
+    },
+    "skin": "young_caucasian_male2.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow005.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short03.mhclo",
+    "clothes": [
+      "male_casualsuit05.mhclo",
+      "shoes04.mhclo"
+    ],
+    "tints": [
+      {
+        "match": "short03",
+        "color": [
+          1.0,
+          0.86,
+          0.55
+        ]
+      }
+    ]
+  },
+  "sterling": {
+    "gender": 1.0,
+    "age": 0.66,
+    "muscle": 0.5,
+    "weight": 0.6,
+    "height": 0.75,
+    "proportions": 0.7,
+    "race": {
+      "asian": 0.0,
+      "caucasian": 1.0,
+      "african": 0.0
+    },
+    "skin": "middleage_caucasian_male.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow004.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short04.mhclo",
+    "clothes": [
+      "male_elegantsuit01.mhclo",
+      "shoes04.mhclo"
+    ]
+  },
+  "pike": {
+    "gender": 1.0,
+    "age": 0.58,
+    "muscle": 0.62,
+    "weight": 0.66,
+    "height": 0.7,
+    "proportions": 0.65,
+    "race": {
+      "asian": 0.0,
+      "caucasian": 0.2,
+      "african": 0.8
+    },
+    "skin": "middleage_african_male.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow008.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short01.mhclo",
+    "clothes": [
+      "male_casualsuit01.mhclo",
+      "shoes03.mhclo"
+    ]
+  },
+  "mara": {
+    "gender": 0.0,
+    "age": 0.56,
+    "muscle": 0.62,
+    "weight": 0.45,
+    "height": 0.55,
+    "proportions": 0.7,
+    "cupsize": 0.45,
+    "race": {
+      "asian": 0.05,
+      "caucasian": 0.9,
+      "african": 0.05
+    },
+    "skin": "middleage_caucasian_female.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow011.mhclo",
+    "eyelashes": "eyelashes03.mhclo",
+    "hair": "ponytail01.mhclo",
+    "clothes": [
+      "female_sportsuit01.mhclo",
+      "shoes05.mhclo"
+    ]
+  },
+  "guard": {
+    "gender": 1.0,
+    "age": 0.48,
+    "muscle": 0.72,
+    "weight": 0.58,
+    "height": 0.72,
+    "proportions": 0.7,
+    "race": {
+      "asian": 0.3,
+      "caucasian": 0.5,
+      "african": 0.2
+    },
+    "skin": "young_asian_male.mhmat",
+    "eyes": "low-poly.mhclo",
+    "eyebrows": "eyebrow006.mhclo",
+    "eyelashes": "eyelashes01.mhclo",
+    "hair": "short04.mhclo",
+    "clothes": [
+      "male_worksuit01.mhclo",
+      "shoes03.mhclo"
+    ]
+  }
+}

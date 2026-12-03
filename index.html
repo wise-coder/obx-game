@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tidewater</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="loading"><div class="logo">TIDEWATER</div><div>Building Halyard Island…</div></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="objective">
+      <div id="mission-name"></div>
+      <div id="objective-text"></div>
+      <div id="objective-hint" class="hidden"></div>
+    </div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+    <div id="speedo" class="hidden"><span id="speed-val">0</span><small>KNOTS</small></div>
+    <div id="chase" class="hidden">
+      <div class="label" id="chase-label">VOSS BOAT</div>
+      <div class="bar"><div id="chase-fill"></div></div>
+    </div>
+    <div id="timer" class="hidden">0:00</div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toast"></div>
+    <div id="hint">WASD move · Shift sprint · Mouse look · E interact · J journal · Esc pause</div>
+  </div>
+
+  <div id="fade"></div>
+
+  <div id="chapter-card" class="hidden">
+    <div class="cc-num"></div>
+    <div class="cc-title"></div>
+    <div class="cc-sub"></div>
+  </div>
+
+  <div id="chapter-done" class="modal hidden">
+    <div class="card small">
+      <div class="card-kicker" id="cd-num">CHAPTER COMPLETE</div>
+      <h2 id="cd-title"></h2>
+      <p class="muted" id="cd-next"></p>
+      <div class="row"><button id="btn-next-chapter" class="btn primary">Continue the story</button></div>
+    </div>
+  </div>
+
+  <div id="mission-card" class="hidden">
+    <div class="mc-num"></div>
+    <div class="mc-title"></div>
+    <div class="mc-sub"></div>
+  </div>
+
+  <!-- Title -->
+  <div id="title" class="screen hidden">
+    <div class="title-inner">
+      <div class="kicker">A COASTAL ADVENTURE IN SEVEN CHAPTERS</div>
+      <h1>TIDEWATER</h1>
+      <p class="tag">A missing mother. A drowned ship. A rich family that wants it first.</p>
+      <div class="menu">
+        <button id="btn-continue" class="btn primary hidden">Continue</button>
+        <button id="btn-new" class="btn">New game</button>
+      </div>
+      <div class="chapters-head">Chapter select</div>
+      <div id="chapter-list"></div>
+      <div class="controls">
+        <div><b>WASD</b> move / steer</div>
+        <div><b>Mouse</b> camera</div>
+        <div><b>Shift</b> sprint</div>
+        <div><b>E</b> interact · board boat</div>
+        <div><b>Space</b> jump / next line</div>
+        <div><b>J</b> journal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialogue -->
+  <div id="dialogue" class="hidden">
+    <div class="dlg-card">
+      <div id="dlg-who"></div>
+      <div id="dlg-text"></div>
+      <div class="dlg-next">Space ▸</div>
+    </div>
+  </div>
+
+  <!-- Lighthouse puzzle -->
+  <div id="puzzle" class="modal hidden">
+    <div class="card">
+      <div class="card-kicker">THE KEEPER'S DIAL</div>
+      <h2>Set the four rings</h2>
+      <p class="muted">Click a ring to turn it. Your journal holds the marks you found.</p>
+      <div id="dials"></div>
+      <div id="puzzle-clues"></div>
+      <div class="row">
+        <button id="btn-hint" class="btn ghost">Hint</button>
+        <button id="btn-solve" class="btn primary">Turn the lens</button>
+      </div>
+      <div id="puzzle-msg"></div>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div id="journal" class="modal hidden">
+    <div class="card">
+      <div class="card-kicker">WES'S JOURNAL</div>
+      <h2>Clues</h2>
+      <div id="journal-list"></div>
+      <div class="row"><button id="btn-journal-close" class="btn primary">Close (J)</button></div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="modal hidden">
+    <div class="card small">
+      <div class="card-kicker">PAUSED</div>
+      <h2 id="pause-mission"></h2>
+      <div class="col">
+        <button id="btn-resume" class="btn primary">Resume</button>
+        <button id="btn-restart" class="btn">Restart mission</button>
+        <button id="btn-quit" class="btn ghost">Title screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fail -->
+  <div id="fail" class="modal hidden">
+    <div class="card small">
+      <div class="card-kicker red">MISSION FAILED</div>
+      <h2 id="fail-msg"></h2>
+      <div class="row"><button id="btn-retry" class="btn primary">Retry</button></div>
+    </div>
+  </div>
+
+  <!-- Ending -->
+  <div id="ending" class="screen hidden">
+    <div class="title-inner">
+      <div class="kicker">THE END</div>
+      <h1>TIDEWATER</h1>
+      <p class="tag">The gold of the Marisol came home to Halyard Island. The Vosses answer to a judge now, and the Calders are together again.<br />Thank you for playing.</p>
+      <div class="menu"><button id="btn-replay" class="btn primary">Play again</button></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
